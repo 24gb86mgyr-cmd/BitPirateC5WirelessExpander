@@ -19,7 +19,7 @@
 
 An independent experimental extension for [ESP32 Bit Pirate](https://github.com/geo-tp/ESP32-Bit-Pirate), designed to let an M5Stack Cardputer ADV access an ESP32-C5 over a trusted local network while retaining its existing peripheral hardware.
 
-**Development milestone: v6.7.2 RC2 — hardware-tested S3 dispatcher candidate with unchanged v6.7 C5 (November 28, 2026).** Native aliases, chaining, repeat and mode coexistence passed the recorded hardware tests. See [6.7.2 RC2 validation](docs/VALIDATION-v6.7.2-RC2.md). The tested image still identifies itself as v6.8 experimental. This is not an official upstream release or production-ready firmware.
+**Development milestone: v6.7.3 RC1 — hardware-tested experimental Cap LoRa-1262 overlay with unchanged v6.7 C5 (November 28, 2026).** Three successful radio initializations and receive-session lifecycle tests with the microSD removed; C5 bridge regression passed. No known-signal reception or SD coexistence claim. See [6.7.3 RC1 validation](docs/VALIDATION-v6.7.3-RC1.md) and [6.7.2 RC2 recovery baseline](docs/VALIDATION-v6.7.2-RC2.md). Runtime banner remains v6.8 experimental. Not a stable or standalone firmware release.
 
 ```text
 24. LORA
@@ -111,7 +111,7 @@ The board-specific memory specifications are taken from the supplied listing and
 - M5Stack Cardputer ADV (ESP32-S3), BitPirate v1.8 with native Mode 26 integration.
 - ESP32-C5 N8R8 development board with independent power.
 - A trusted LAN permitting communication between the two boards; no additional inter-board signal wiring or soldering required.
-- Optional existing LoRa-1262/GNSS cap retained physically; functional coexistence regression is pending.
+- Optional existing LoRa-1262/GNSS Cap: experimental LoRa initialization and sequential WEXP coexistence demonstrated with SD removed; GNSS, RF packet reception and SD coexistence pending.
 
 **Flashing note:** the reference C5 was successfully programmed via the USB-to-UART USB-C connector rather than the native USB connector. Preserve the known working Arduino settings, including partition configuration and Zigbee Mode Disabled. Do not infer PSRAM stability from its advertised capacity.
 
@@ -146,6 +146,9 @@ Use only networks and equipment you own or are authorized to test. On v6.7, `wif
 - [x] v6.6: native mode 26 and physical-device validation
 - [x] v6.7: expanded command inventory demonstrated on hardware; 75 host-side assertions passed
 - [x] v6.7.2 RC2: native dispatcher hardware smoke tests
+- [x] v6.7.3 RC1: experimental Cap initialization, receive lifecycle and sequential WEXP regression
+- [ ] Cap profile, cleanup diagnostics, SD/SPI ownership and known-signal reception
+- [ ] GNSS integration
 - [ ] Complete regression, endurance testing and source publication
 - [ ] Persistent host configuration and usability improvements
 - [ ] Client lifecycle recovery, bounded operations and authentication

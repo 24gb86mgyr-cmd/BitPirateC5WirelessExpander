@@ -2,6 +2,14 @@
 
 Internal development revisions, not published semantic-versioned releases.
 
+## v6.7.3 RC1 — 2026-11-28
+
+- Experimental Cap-1262 switch policy and checked LoRa overlay; exact preimage installer, four successful host fault-injection runs, successful target build.
+- Three successful radio initializations, three receive sessions with no packets/errors/drops, and sequential WEXP/HIZ regression with C5 selftests 15/15.
+- Invalid 1.8 V default profile rejected; manual 3.0 V profile required. Service-level receive-only restriction retained.
+- Dispatcher, C5 and partition layout unchanged. SD removed during testing; RF reception, cleanup observability, SD ownership, S3 heap, input anomaly and GNSS remain open.
+- [Validation record](docs/VALIDATION-v6.7.3-RC1.md). No public release or binary distribution.
+
 ## v6.7.2 RC2 — 2026-11-28
 
 - S3 dispatcher integration originally developed as v6.8 experimental; assigned patch-level designation without modifying the tested image.

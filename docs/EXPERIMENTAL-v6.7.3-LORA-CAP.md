@@ -1,5 +1,7 @@
 # 6.7.3 — Cap LoRa-1262 isolation experiment (stage 1)
 
+**Historical design record.** Subsequent compile and limited hardware smoke tests are recorded in [v6.7.3 RC1 validation](VALIDATION-v6.7.3-RC1.md). Stage-specific pending statements below describe the original gates, not current test status.
+
 Branch: feature/lora-gnss. Base: 98abe9317e0ebcbb245ae097ec41786603bdd8d8 (6.7.2 RC2). No change to dispatcher, C5, upstream patch or existing firmware. This commit stages a hardware-independent switch policy and mock tests, not a deployable driver. No target compilation or hardware verification yet.
 
 ## Source review / attribution
@@ -35,4 +37,4 @@ Mock tests cover pin matching, identity rejection, P1-P7 preservation, success/r
 5. On powered-off device attach the correct Cap and antenna. Establish keyboard, display, SD and bridge baseline; with owned equipment in isolated lab test radio initialization/status, then receive-only at appropriate band. Observe switch readback and mode exit; repeat three cycles and confirm SD, keyboard, C5 ping, alias and selftest. Missing Cap and fault handling: use safe simulated failure or power-off removal, no live disconnects. No transmit during this experiment. Power-cycle and restore RC2 if cleanup is uncertain.
 6. GNSS separately: bounded receive-only UART probe; valid NMEA checksum required for identification; silence is not proof of absence. Validate pin/UART ownership, release on mode exit, fix age and stale-fix handling. No coordinate publication.
 
-Known limitations: full RC2 standalone/recovery/soak tests pending. No code for GNSS or MeshCore messaging in stage 1. Main stays frozen. Do not flash this experimental branch; Stage 2a is compile-only.
+Known limitations: full RC2 standalone/recovery/soak tests pending. No code for GNSS or MeshCore messaging in stage 1. Stage 1 was policy-only; the Stage 2a installer remains compile-only. See RC1 validation for the controlled maintainer tests and outstanding deployment gates.
