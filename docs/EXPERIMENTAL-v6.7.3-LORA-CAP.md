@@ -24,15 +24,15 @@ c++ -std=c++11 -Wall -Wextra -Werror -Iexperimental/v68 tests/test_v68_policy.cp
 /tmp/wexp-policy-test
 ```
 
-Mock tests cover pin matching, identity rejection, P1-P7 preservation, success/release, idempotent cleanup, transient failure at each enable transaction, persistent bus fault, readback corruption and cleanup retry. Not yet executed on maintainer host. Host assertions are not physical tests.
+Mock tests cover pin matching, identity rejection, P1-P7 preservation, success/release, idempotent cleanup, transient failure at each enable transaction, persistent bus fault, readback corruption and cleanup retry. Maintainer executed the Stage 1 C++11 suite four times successfully with -Wall -Wextra -Werror (fa84921). Host assertions are not physical tests.
 
 ## Stage 2 integration gates
 
 1. Preserve RC2 application, validated source and full flash images privately. Use a separate source copy. Verify RC2 overlay and upstream LoRaService preimages. Never apply both upstream raw patch and the hardened implementation.
 2. Inspect the actual installed M5Unified library API, Cardputer internal bus initialization and pin ownership. Bind only the known internal I2C bus; do not begin/end or remap it independently of keyboard/IMU/audio. Confirm Cap model, P0 behavior, board power and TCXO voltage with official schematic/board revision. No guessed power-pin toggles.
 3. Insert opt-in policy into LoRaService after successful bounded SX1262 probe and before enabling the radio. Abort initialization on failed switch setup; propagate error, clean up radio/SPI on all failure paths, verify safe low on release and block re-entry when cleanup is unverified. Do not change generic external radio paths. Ensure no RF operations when setup fails. No automatic transmit. Review SPI ownership and NSS before SD access; don't unconditionally drive shared pins.
-4. Cross-compile only; compare size and exact partition layout, preserve the validated dispatcher and C5. Review existing warnings. Stage-2 installer and driver not yet included.
+4. Cross-compile only; compare size and exact partition layout, preserve the validated dispatcher and C5. Review existing warnings. Stage-2a compile-only overlay and installer are now staged; see [stage 2a notes](EXPERIMENTAL-v6.7.3-STAGE2A.md).
 5. On powered-off device attach the correct Cap and antenna. Establish keyboard, display, SD and bridge baseline; with owned equipment in isolated lab test radio initialization/status, then receive-only at appropriate band. Observe switch readback and mode exit; repeat three cycles and confirm SD, keyboard, C5 ping, alias and selftest. Missing Cap and fault handling: use safe simulated failure or power-off removal, no live disconnects. No transmit during this experiment. Power-cycle and restore RC2 if cleanup is uncertain.
 6. GNSS separately: bounded receive-only UART probe; valid NMEA checksum required for identification; silence is not proof of absence. Validate pin/UART ownership, release on mode exit, fix age and stale-fix handling. No coordinate publication.
 
-Known limitations: full RC2 standalone/recovery/soak tests pending. No code for GNSS or MeshCore messaging in stage 1. Main stays frozen. Do not flash this policy-only branch.
+Known limitations: full RC2 standalone/recovery/soak tests pending. No code for GNSS or MeshCore messaging in stage 1. Main stays frozen. Do not flash this experimental branch; Stage 2a is compile-only.
