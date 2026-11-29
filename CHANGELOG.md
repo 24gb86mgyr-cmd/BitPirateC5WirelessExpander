@@ -2,6 +2,15 @@
 
 Internal development revisions, not published semantic-versioned releases.
 
+## v6.7.2 RC2 — 2026-11-28
+
+- S3 dispatcher integration originally developed as v6.8 experimental; assigned patch-level designation without modifying the tested image.
+- Hardware-validated native aliases, chained commands, repeat, list flags, local link diagnostics and WEXP/HIZ/Bluetooth transitions.
+- Maintainer preflight, 28/28 host assertions, successful Cardputer ADV compile, 20/20 consecutive pings and 15/15 C5 selftests.
+- C5 v6.7 unchanged. No optional LoRa patch applied.
+- Serial input handling, prolonged endurance, standalone operation, recovery and complete source distribution remain outstanding.
+- See [hardware validation](docs/VALIDATION-v6.7.2-RC2.md).
+
 ## v6.7 — 2026-11-28
 
 - C5-only compatibility expansion; v6.6 Cardputer image unchanged.

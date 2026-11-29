@@ -1,6 +1,6 @@
 # v6.8 dispatcher experiment
 
-**Not a release.** Supersedes the first experimental installer. Main and C5 firmware remain unchanged. Base: the existing v6.6 S3 Mode 26 integration on exact upstream v1.8 commit `8a91778e25b699c59f34542d8ea8d405fa7e4020`; C5 v6.7 bridge-safe.
+**Hardware-tested candidate, now designated 6.7.2 RC2. Not a stable release.** See [hardware validation](VALIDATION-v6.7.2-RC2.md). The tested binary retains the v6.8 experimental version string. Supersedes the first experimental installer. Main and C5 firmware remain unchanged. Base: the existing v6.6 S3 Mode 26 integration on exact upstream v1.8 commit `8a91778e25b699c59f34542d8ea8d405fa7e4020`; C5 v6.7 bridge-safe.
 
 ## Scope
 
@@ -30,7 +30,7 @@ c++ -std=c++11 -Wall -Wextra -Werror -Iexperimental/v68 tests/test_v68_policy.cp
 /tmp/wexp-policy-test
 ```
 
-The 28 pure C++ policy assertions passed locally; the 75 existing v6.7 portable assertions also passed after manifest verification. These do not exercise native parser+dispatcher end-to-end or build actual hardware firmware. Exact upstream source anchors checked in generation; installer and ESP32 compile still require local execution. Derived source files preserve upstream code and notices; see upstream MIT license. No claim that these experimental changes work on physical hardware.
+The maintainer executed the 28 pure C++ policy assertions twice successfully, then passed exact installer preflight and compiled the Cardputer ADV target. Earlier v6.7 portable checks are historical and were not rerun in this validation cycle. See the linked hardware validation report for actual runtime results and limitations. Derived source files preserve upstream code and notices; see upstream MIT license.
 
 ## Acceptance: USB serial, then standalone
 

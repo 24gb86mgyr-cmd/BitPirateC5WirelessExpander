@@ -19,7 +19,7 @@
 
 An independent experimental extension for [ESP32 Bit Pirate](https://github.com/geo-tp/ESP32-Bit-Pirate), designed to let an M5Stack Cardputer ADV access an ESP32-C5 over a trusted local network while retaining its existing peripheral hardware.
 
-**Development milestone: v6.7 — Bridge-Safe C5 candidate, with the hardware-validated v6.6 Cardputer integration (November 28, 2026).** The new `ls` command and prerequisite checks have been demonstrated on hardware; the full v6.7 regression suite is pending. This is not an official upstream release or production-ready firmware.
+**Development milestone: v6.7.2 RC2 — hardware-tested S3 dispatcher candidate with unchanged v6.7 C5 (November 28, 2026).** Native aliases, chaining, repeat and mode coexistence passed the recorded hardware tests. See [6.7.2 RC2 validation](docs/VALIDATION-v6.7.2-RC2.md). The tested image still identifies itself as v6.8 experimental. This is not an official upstream release or production-ready firmware.
 
 ```text
 24. LORA
@@ -65,6 +65,10 @@ The original wired EXPANDER remains mode 25. Mode 26 adds a wireless route rathe
 | Unsupported command rejection | Pass |
 
 See [validation notes](docs/VALIDATION.md) for scope and remaining gaps. These results are a development milestone, not exhaustive regression or endurance testing.
+
+## v6.7.2 RC2: native dispatcher integration
+
+The [experimental overlay](docs/EXPERIMENTAL-v6.8.md) integrates C5 requests with the existing native command parser. Repeat, command chaining, aliases, list flags, link status and sequential Bluetooth/WEXP transitions have been demonstrated on hardware. The overlay requires the validated v6.6 source checkout; it is not a standalone firmware distribution.
 
 ## v6.7: bridge-safe expansion
 
@@ -141,7 +145,8 @@ Use only networks and equipment you own or are authorized to test. On v6.7, `wif
 - [x] v6.5: framed wireless transport
 - [x] v6.6: native mode 26 and physical-device validation
 - [x] v6.7: expanded command inventory demonstrated on hardware; 75 host-side assertions passed
-- [ ] Complete v6.7 hardware regression and source publication
+- [x] v6.7.2 RC2: native dispatcher hardware smoke tests
+- [ ] Complete regression, endurance testing and source publication
 - [ ] Persistent host configuration and usability improvements
 - [ ] Client lifecycle recovery, bounded operations and authentication
 - [ ] Isolated Zigbee discovery/coexistence experiment (not enabled by default)
