@@ -1,5 +1,11 @@
 # C5 Firmware Update Center
 
+<img src="../assets/firmware-paths.svg" alt="USB recovery and proposed OTA maintenance paths" width="100%">
+
+[Repository home](../README.md) · [Download interactive HTML dashboard](https://raw.githubusercontent.com/24gb86mgyr-cmd/BitPirateC5WirelessExpander/main/docs/firmware-center.html) · [Release index](https://github.com/24gb86mgyr-cmd/BitPirateC5WirelessExpander/releases)
+
+Save the dashboard HTML locally and open it in a browser. It contains an interactive manual preflight checklist, not a device connection or upload service.
+
 **Status: USB recovery tooling available; wireless OTA not implemented or validated for the deployed v6.7 bridge.** No project release binary is currently published. This page does not flash anything.
 
 ## USB browser flasher (initial install or recovery)
