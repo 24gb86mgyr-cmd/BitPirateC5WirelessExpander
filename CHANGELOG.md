@@ -2,6 +2,14 @@
 
 Internal development revisions, not published semantic-versioned releases.
 
+## v6.9 experimental — 2026-12-12 (documentation + compile-scoped scaffold, no build, no hardware)
+
+- Corrected the compatibility record: ESP32-C5 has a native IEEE 802.15.4 subsystem (Zigbee 3.0, Thread 1.4); no second chip is needed for Zigbee/Thread. Previous "disabled" / no-path status in `docs/COMPATIBILITY.md` was based on that incorrect assumption.
+- Added `experimental/v69/ZigbeeDiagnostics.h`: read-only `ZB STATUS` and a structural (unverified) `ZB SCAN` stub, gated behind `NH_ZIGBEE_EXPERIMENTAL`. Not included in the validated v6.7 build path. Not compiled in this session — no ESP32 toolchain run here.
+- Added `docs/EXPERIMENTAL-v6.9-ZIGBEE-THREAD.md` (scope, rationale, RF-coexistence concern, what "accepted" requires) and `docs/VALIDATION-v6.9-PENDING.md` (empty checklist, nothing signed off).
+- `docs/COMPATIBILITY.md` rows updated to reflect the above; still no claim of hardware acceptance.
+- Companion change in the Night-Heron repo (`feature/zigbee-thread-status-surface`): a passive `ZbPeer.h` status mirror on the Cardputer ADV side, modeled on the existing `C5Peer.h` pattern, plus a Lab page that round-trips through both. Cross-referenced so this lands as one integrated capability across C5, Cardputer and Lab rather than three disconnected changes.
+
 ## v6.7.3 RC1 — 2026-11-28
 
 - Experimental Cap-1262 switch policy and checked LoRa overlay; exact preimage installer, four successful host fault-injection runs, successful target build.
