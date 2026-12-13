@@ -21,6 +21,8 @@ An independent experimental extension for [ESP32 Bit Pirate](https://github.com/
 
 **Development milestone: v6.7.3 RC1 — hardware-tested experimental Cap LoRa-1262 overlay with unchanged v6.7 C5 (November 28, 2026).** Three successful radio initializations and receive-session lifecycle tests with the microSD removed; C5 bridge regression passed. No known-signal reception or SD coexistence claim. See [6.7.3 RC1 validation](docs/VALIDATION-v6.7.3-RC1.md) and [6.7.2 RC2 recovery baseline](docs/VALIDATION-v6.7.2-RC2.md). Runtime banner remains v6.8 experimental. Not a stable or standalone firmware release.
 
+**v6.9 experimental (documentation + compile-scoped scaffold, no build, no hardware, December 12, 2026):** corrects the record on Zigbee/Thread — the C5 already on this board has a native 802.15.4 radio, so no second chip is needed. Adds a gated, opt-in `ZB STATUS`/`ZB SCAN` scaffold behind `NH_ZIGBEE_EXPERIMENTAL`; the default build is unaffected. See [v6.9 proposal](docs/EXPERIMENTAL-v6.9-ZIGBEE-THREAD.md) and its [pending validation checklist](docs/VALIDATION-v6.9-PENDING.md).
+
 ```text
 24. LORA
 25. EXPANDER
