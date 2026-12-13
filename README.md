@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/wexp-banner.svg" alt="Wireless Expander — Mode 26. One terminal. Two processors. Zero new wires." width="100%">
+<img src="assets/wexp-dashboard.svg" alt="Night Heron Wireless Expander: local control, remote radio, and independent firmware maintenance" width="100%">
 
 # BitPirate C5 Wireless Expander
 
@@ -11,7 +11,7 @@
 <img alt="Mode 26 hardware validated" src="https://img.shields.io/badge/Mode_26-hardware_validated-31e6b0?style=flat-square">
 <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-8899aa?style=flat-square">
 
-[Architecture](#architecture) · [Hardware](#hardware-and-setup) · [Commands](#commands) · [Build notes](docs/BUILD.md) · [Validation](docs/VALIDATION.md) · [Compatibility](docs/COMPATIBILITY.md) · [Changelog](CHANGELOG.md)
+[Start here](#field-lab--start-here) · [Firmware center](docs/FIRMWARE-UPDATE.md) · [Hardware](#hardware-and-setup) · [Commands](#commands) · [Validation](docs/VALIDATION.md) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -40,6 +40,26 @@ PONG FROM ESP32-C5
 ```
 
 The address above is illustrative. Use the private IPv4 address of your own C5.
+
+## Field lab / start here
+
+| 01 / OPERATE | 02 / MAINTAIN | 03 / DEVELOP |
+| :--- | :--- | :--- |
+| [Architecture](#architecture) · [Commands](#commands) | [Firmware update center](docs/FIRMWARE-UPDATE.md) · [Build notes](docs/BUILD.md) | [Compatibility](docs/COMPATIBILITY.md) · [Protocol](docs/PROTOCOL.md) |
+| [Hardware setup](#hardware-and-setup) | [USB browser flasher (Espressif)](https://espressif.github.io/esptool-js/) | [Validation](docs/VALIDATION.md) · [Security](SECURITY.md) |
+
+### Firmware maintenance
+
+<img src="assets/firmware-paths.svg" alt="Two maintenance routes: USB recovery and a proposed authenticated wireless OTA workflow" width="100%">
+
+| Route | Readiness | Open |
+| :--- | :--- | :--- |
+| USB serial recovery | Documented; verified project binary required | [Espressif USB flasher](https://espressif.github.io/esptool-js/) |
+| Wireless OTA | Development and validation required | [OTA design and prerequisites](docs/FIRMWARE-UPDATE.md) |
+| Night Heron dashboard | Static local HTML; no upload service | [Download HTML](https://raw.githubusercontent.com/24gb86mgyr-cmd/BitPirateC5WirelessExpander/main/docs/firmware-center.html) |
+| Firmware releases | No project release binary published at time of writing | [Release index](https://github.com/24gb86mgyr-cmd/BitPirateC5WirelessExpander/releases) |
+
+For the interactive dashboard, save the HTML file locally and open it in your browser. GitHub's file preview shows source; GitHub Pages hosting is not configured by this change. The USB utility is not wireless. Do not attempt to upload an experimental build to the working bridge.
 
 ## Architecture
 
