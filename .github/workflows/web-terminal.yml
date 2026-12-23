@@ -1,0 +1,27 @@
+name: WEXP terminal
+on:
+  pull_request:
+    paths: ['web-terminal/**', '.github/workflows/web-terminal.yml']
+permissions:
+  contents: read
+jobs:
+  serial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.55.0
+      - run: python -m playwright install chromium --only-shell
+      - run: python web-terminal/tests/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: WEXP-browser-check
+          path: |
+            /tmp/launch.png
+            /tmp/mobile.png
